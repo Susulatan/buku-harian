@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buku Harian</title>
+<meta name="claude:search" content="Buku harian digital: kalender, jurnal aktivitas, goals, catatan, serta pencatatan uang dengan pembagian dana per persen. Daily planner and budget tracker.">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#fff7f2;--mut:#ecd3d0;--line:rgba(250,229,216,.22);--card:rgba(250,229,216,.11);--acc:#FAE5D8;--on:#2A114B;--bad:#ffb3bd;--in:#FAE5D8;--out:#c98ba2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:#180018}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 12px);scroll-behavior:smooth}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:500 15px/1.5 Urbanist,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 40% at 100% 20%,#DFB6B2aa,transparent),radial-gradient(70% 45% at 0 65%,#824D69,transparent),linear-gradient(160deg,#180018,#2A114B 25%,#522959 50%,#824D69 72%,#DFB6B2 92%,#FAE5D8)}
+main{max-width:520px;margin:auto;padding:22px 16px 100px}h1{margin:0;font-size:34px;font-weight:600}h2{font-size:20px;font-weight:600;margin:0 0 10px}
+section,nav{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E"),linear-gradient(135deg,rgba(255,255,255,.27),rgba(255,255,255,.13) 40%,rgba(255,255,255,.08) 70%,rgba(255,255,255,.18));border:0;-webkit-backdrop-filter:blur(30px) saturate(1.3) brightness(.96);backdrop-filter:blur(30px) saturate(1.3) brightness(.96);box-shadow:-5px 6px 0 -1px rgba(255,255,255,.16),0 24px 44px -8px rgba(24,0,24,.45),inset 3px 3px 10px -3px rgba(255,255,255,.65),inset -3px -3px 12px -5px rgba(255,255,255,.5)}
+section{border-radius:28px;padding:18px;margin-bottom:14px}
+input,select,textarea,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-width:0}
+textarea{border-radius:18px;margin-bottom:8px}input::placeholder,textarea::placeholder{color:var(--mut)}option{color:#180018}
+.w{width:100%;margin-bottom:8px}textarea{width:100%}button{cursor:pointer}:focus-visible{outline:2px solid #FAE5D8;outline-offset:2px}
+.p{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:700}
+.r{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}.g{flex:1}.m{color:var(--mut);font-size:13px}.bad{color:var(--bad)}
+input[type=checkbox]{appearance:none;width:24px;height:24px;flex:none;padding:0;border-radius:50%;display:grid;place-content:center}
+input[type=checkbox]:checked{background:var(--acc);color:var(--on)}input[type=checkbox]:checked::after{content:"✓";font-weight:700}
+input[type=range]{accent-color:#FAE5D8;padding:0;background:none;border:0}
+section{position:relative}
+section::before,nav::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2.5px;pointer-events:none;background:linear-gradient(135deg,#fff 0,rgba(255,255,255,.7) 8%,rgba(255,255,255,.18) 30%,rgba(255,255,255,.12) 62%,rgba(255,255,255,.55) 88%,#fff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+section,nav{text-shadow:0 1px 3px rgba(24,0,24,.55)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal>span{padding:7px 0;border-radius:999px}.cal .has{background:var(--card)}.cal .today{background:var(--acc);color:var(--on);font-weight:700}
+.done{text-decoration:line-through;color:var(--mut)}
+.bars{display:flex;gap:8px;align-items:flex-end;height:130px}.bars>div{flex:1;display:flex;gap:3px;align-items:flex-end;justify-content:center;height:100%}.bars i{width:36%;background:var(--in);border-radius:99px}.bars i+i{background:var(--out)}.lb{display:flex;gap:8px;text-align:center}.lb span{flex:1}
+nav{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:488px;margin:auto;display:flex;justify-content:space-around;padding:8px;border-radius:999px}nav button{background:none;border:0;padding:8px 10px;font-size:20px}
+/* tema biru malam */
+:root{--ink:#f4f5ff;--mut:#c3c6f2;--line:rgba(190,196,255,.28);--card:rgba(150,156,255,.13);--acc:#dfe1ff;--on:#10124a;--bad:#ffabc4;--in:#e6e8ff;--out:#7378e8;background:#0a0a30}
+body::before{background:radial-gradient(90% 60% at 0 0,#0e3da8,transparent 70%),linear-gradient(160deg,#10206a,#0b0d3d 45%,#0a0a30)}
+section,nav{background:radial-gradient(70px 18px at 34px 14px,rgba(190,196,255,.45),transparent),radial-gradient(80px 20px at calc(100% - 38px) calc(100% - 14px),rgba(190,196,255,.45),transparent),linear-gradient(145deg,rgba(84,88,200,.62),rgba(22,22,80,.55) 34%,rgba(16,16,66,.55) 62%,rgba(78,80,190,.62));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 16px 36px rgba(2,2,20,.5),inset 6px 6px 18px -10px rgba(170,176,255,.7),inset -6px -6px 18px -10px rgba(170,176,255,.7);text-shadow:none}
+section::before,nav::before{padding:1.3px;background:linear-gradient(135deg,#fff,rgba(215,220,255,.45) 25%,rgba(215,220,255,.3) 70%,#fff)}
+:focus-visible{outline-color:#dfe1ff}input[type=range]{accent-color:#9ea3ff}option{color:#10124a}
+</style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a0a30"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+</head><body><main>
+<h1>Halo!</h1><div class="m" id="clock"></div>
+<div class="r"><button id="cbtn" data-custom="1">Atur tampilan</button></div><div id="view"></div>
+</main><nav id="nav" aria-label="Lompat ke bagian"></nav>
+<script>
+const KEY='bukuharian1',$=id=>document.getElementById(id);
+const NAMES={goals:'Goals',Hari:'Tanggal',Catatan:'To do list dan catatan',Uang:'Uang',wish:'Wishlist'},defLayout=()=>Object.keys(NAMES).map(k=>({k,on:true}));
+let S={log:{},goals:[],wish:[],rem:[],todos:[],layout:defLayout(),notes:[],tx:[],pos:[{id:'a',n:'Kebutuhan',p:50},{id:'b',n:'Keinginan',p:30},{id:'c',n:'Tabungan',p:20}]},ok=true;
+try{const v=localStorage.getItem(KEY);if(v)S=Object.assign(S,JSON.parse(v))}catch(e){ok=false}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){ok=false}};
+const fixLayout=()=>{S.layout=S.layout.filter(l=>NAMES[l.k]);Object.keys(NAMES).forEach(k=>S.layout.some(l=>l.k==k)||S.layout.push({k,on:true}))};fixLayout();
+const FREQ={d:'Daily (harian)',w:'Weekly (mingguan)',m:'Monthly (bulanan)'};
+// kunci periode: centang otomatis kosong lagi saat periode berganti
+const period=f=>f=='m'?today().slice(0,7):f=='w'?shift(today(),-((new Date(today()).getUTCDay()+6)%7)):today();
+// "Hari" berganti pukul 07:00 WIB = 00:00 UTC
+const today=()=>new Date().toISOString().slice(0,10);
+const shift=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10);
+const fmt=d=>new Date(d).toLocaleDateString('id-ID',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const rp=n=>(n<0?'-':'')+'Rp'+Math.abs(Math.round(n)).toLocaleString('id-ID');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+let custom=false,sel=today(),month=today().slice(0,7),seen=today();
+const del=(k,id)=>`<button data-del="${k}:${id}" aria-label="Hapus">✕</button>`;
+
+function render(){
+ $('clock').textContent=fmt(today())+(ok?'':' (penyimpanan diblokir, data tidak tersimpan)');
+ const F={goals:Goals,Hari,Catatan,Uang,wish:Wish};
+ $('cbtn').textContent=custom?'Selesai atur':'Atur tampilan';
+ $('view').innerHTML=(custom?Atur():'')+(S.layout.filter(l=>l.on).map(l=>`<div id="s-${l.k}">${F[l.k]()}</div>`).join('')||'<p class="m">Semua bagian disembunyikan. Buka Atur tampilan.</p>');
+ const I={goals:'🎯',Hari:'📅',Catatan:'📝',Uang:'💰',wish:'💖'};
+ $('nav').innerHTML=S.layout.filter(l=>l.on).map(l=>`<button data-go="${l.k}" aria-label="${NAMES[l.k]}">${I[l.k]}</button>`).join('');
+}
+function Atur(){
+ return `<section><h2>Atur tampilan</h2>`+S.layout.map((l,i)=>`<div class="r"><input type="checkbox" data-show="${l.k}" ${l.on?'checked':''} aria-label="Tampilkan ${NAMES[l.k]}"><span class="g">${NAMES[l.k]}</span><button data-only="${l.k}">Ini saja</button><button data-up="${i}" ${i?'':'disabled'} aria-label="Naikkan">↑</button><button data-up="${i+1}" ${i<S.layout.length-1?'':'disabled'} aria-label="Turunkan">↓</button></div>`).join('')
+ +`<button data-all="1">Kembalikan ke awal</button><h2 style="margin-top:14px">Cadangkan data</h2><textarea id="bk" rows="2" placeholder="Salin dari sini, atau tempel cadangan lalu Pulihkan"></textarea><div class="r"><button data-act="exp">Tampilkan cadangan</button><button data-act="imp">Pulihkan</button></div></section>`;
+}
+function Hari(){
+ const y=shift(today(),-1),[Y,M]=month.split('-').map(Number);
+ const first=(new Date(Date.UTC(Y,M-1,1)).getUTCDay()+6)%7,len=new Date(Date.UTC(Y,M,0)).getUTCDate();
+ let c=['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(x=>`<span class="m">${x}</span>`).join('')+'<span></span>'.repeat(first);
+ for(let i=1;i<=len;i++){const d=month+'-'+String(i).padStart(2,'0');c+=`<span class="${S.log[d]?'has ':''}${d==today()?'today':''}">${i}</span>`}
+ return (S.log[y]?'':`<section id="remind"><h2>Kemarin udah ngapain aja?</h2><div class="m" style="color:inherit">${fmt(y)}</div><textarea id="yt" rows="3"></textarea><button data-act="yest">Simpan</button></section>`)
+ +`<section><div class="r"><button data-mon="-1">‹</button><h2 class="g" style="text-align:center;margin:0">${new Date(month+'-01').toLocaleDateString('id-ID',{month:'long',year:'numeric',timeZone:'UTC'})}</h2><button data-mon="1">›</button></div><div class="cal">${c}</div></section>`;
+}
+function Goals(){
+ return `<section><h2>Goals</h2><div class="r"><input id="gt" class="g" placeholder="Goal baru"><input id="gd" type="date" aria-label="Target"><button class="p" data-act="goal">Tambah</button></div>`
+ +(S.goals.length?'':'<p class="m">Belum ada goal. Tulis satu di atas.</p>')
+ +S.goals.map(g=>`<div class="r"><div class="g"><span class="${g.v>=100?'done':''}">${esc(g.t)}</span><div class="m">${g.d?'Target '+fmt(g.d):''}</div></div>${del('goals',g.id)}</div><div class="r"><input type="range" class="g" max="100" step="5" value="${g.v}" data-goal="${g.id}" aria-label="Progres"><span>${g.v}%</span></div>`).join('')+'</section>';
+}
+function Catatan(){
+ return `<section><h2>To do list</h2><div class="r"><input id="tdn" class="g" placeholder="Mau ngerjain apa?"><select id="tdf" aria-label="Ulangi">${Object.entries(FREQ).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><button class="p" data-act="todo">Tambah</button></div>`+Object.entries(FREQ).map(([k,v])=>{const L=S.todos.filter(t=>(t.f||'d')==k);return L.length?`<h2 style="margin-top:12px">${v}</h2>`+L.map(t=>{const ok=t.done==period(k);return `<div class="r"><input type="checkbox" data-tick="${t.id}" ${ok?'checked':''} aria-label="Selesai"><span class="g ${ok?'done':''}">${esc(t.t)}</span>${del('todos',t.id)}</div>`}).join(''):''}).join('')+`</section><section><h2>Catatan baru</h2><input id="nt" class="w" placeholder="Judul"><textarea id="nb" rows="4" placeholder="Isi catatan"></textarea><button class="p" data-act="note">Simpan</button></section>`
+ +S.notes.map(n=>`<section><div class="r"><b class="g">${esc(n.t)}</b>${del('notes',n.id)}</div><div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(n.b)}</div></section>`).join('');
+}
+function Wish(){
+ return `<section><h2>Wishlist</h2><div class="r"><input id="wn" class="g" placeholder="Lagi pengen apa?"><button class="p" data-act="wishadd">Tambah</button></div>`+S.wish.map(w=>`<div class="r"><input type="checkbox" data-wish="${w.id}" ${w.ok?'checked':''} aria-label="Tercapai"><span class="g ${w.ok?'done':''}">${esc(w.t)}</span>${del('wish',w.id)}</div>`).join('')+'</section>';
+}
+function Grafik(){
+ const ms=[5,4,3,2,1,0].map(i=>{const x=new Date(today().slice(0,7)+'-01');x.setUTCMonth(x.getUTCMonth()-i);return x.toISOString().slice(0,7)});
+ const D=ms.map(m=>{const r={m,in:0,out:0};S.tx.forEach(t=>{if(t.d.startsWith(m))r[t.k]+=t.a});r.l=new Date(m+'-01').toLocaleDateString('id-ID',{month:'short',timeZone:'UTC'});return r});
+ const max=Math.max(1,...D.map(r=>Math.max(r.in,r.out))),now=D[5],prev=D[4],df=now.out-prev.out;
+ return `<section><h2>Perbandingan bulanan</h2><div class="m">Batang kiri pemasukan, batang kanan pengeluaran (6 bulan terakhir)</div><div class="bars">${D.map(r=>`<div><i style="height:${r.in/max*100}%" title="Masuk ${rp(r.in)}"></i><i style="height:${r.out/max*100}%" title="Keluar ${rp(r.out)}"></i></div>`).join('')}</div><div class="lb m">${D.map(r=>`<span>${r.l}</span>`).join('')}</div>
+ <p>${df?`Pengeluaran bulan ini ${df>0?'lebih besar':'lebih kecil'} ${rp(Math.abs(df))} dari bulan lalu.`:'Pengeluaran bulan ini sama dengan bulan lalu.'}</p>${D.filter(r=>r.in||r.out).reverse().map(r=>`<div class="r m"><b class="g">${r.l} ${r.m.slice(0,4)}</b><span>Masuk ${rp(r.in)}, keluar ${rp(r.out)}</span></div>`).join('')}</section>`;
+}
+function Uang(){
+ const bal={};let total=0,inM=0,outM=0;const m=today().slice(0,7);
+ S.tx.forEach(t=>{const s=t.k=='in'?1:-1;total+=s*t.a;if(t.d.startsWith(m))s>0?inM+=t.a:outM+=t.a;
+  if(s>0)for(const i in t.split)bal[i]=(bal[i]||0)+t.a*t.split[i]/100;else bal[t.pos]=(bal[t.pos]||0)-t.a});
+ const sum=S.pos.reduce((a,p)=>a+p.p,0);
+ return `<section><h2>Saldo ${rp(total)}</h2><div class="m">Bulan ini: masuk ${rp(inM)}, keluar ${rp(outM)}</div></section>
+ ${Grafik()}
+ <section><h2>Catat transaksi</h2><div class="r"><select id="tk"><option value="out">Keluar</option><option value="in">Masuk</option></select><input id="ta" class="g" type="number" min="1" inputmode="numeric" placeholder="Jumlah (Rp)"></div>
+ <div class="r"><input id="tn" class="g" placeholder="Keterangan"><input id="td" type="date" value="${today()}" aria-label="Tanggal"></div>
+ <div class="r"><label class="m" for="tp">Pengeluaran diambil dari</label><select id="tp" class="g">${S.pos.map(p=>`<option value="${p.id}">${esc(p.n)}</option>`).join('')}</select><button class="p" data-act="tx">Catat</button></div><div class="m bad" id="err"></div></section>
+ <section><h2>Pembagian dana</h2>`+S.pos.map(p=>`<div class="r"><input class="g" data-pn="${p.id}" value="${esc(p.n)}" aria-label="Nama pos"><input type="number" min="0" max="100" style="width:68px" data-pp="${p.id}" value="${p.p}" aria-label="Persen">%${del('pos',p.id)}</div><div class="m ${bal[p.id]<0?'bad':''}">Sisa ${rp(bal[p.id]||0)}</div>`).join('')
+ +`<div class="r"><button data-act="pos">Tambah pos</button><span class="${sum==100?'m':'bad'}">Total ${sum}%${sum==100?'':' (harus 100%)'}</span></div><p class="m">Persen baru berlaku untuk pemasukan berikutnya.</p></section>
+ <section><h2>Riwayat</h2>${[...S.tx].sort((a,b)=>b.d.localeCompare(a.d)).map(t=>`<div class="r"><div class="g">${esc(t.n||'Tanpa keterangan')}<div class="m">${t.d}</div></div><span class="${t.k=='out'?'bad':''}">${t.k=='out'?'-':'+'}${rp(t.a)}</span>${del('tx',t.id)}</div>`).join('')||'<p class="m">Belum ada transaksi.</p>'}</section>`;
+}
+const acts={
+ yest(){const v=$('yt').value.trim();if(v)S.log[shift(today(),-1)]=v},
+ goal(){const t=$('gt').value.trim();if(t)S.goals.push({id:uid(),t,d:$('gd').value,v:0})},
+ note(){const t=$('nt').value.trim(),b=$('nb').value.trim();if(t||b)S.notes.unshift({id:uid(),t:t||'Tanpa judul',b})},
+ todo(){const t=$('tdn').value.trim();if(t)S.todos.push({id:uid(),t,f:$('tdf').value})},
+ wishadd(){const t=$('wn').value.trim();if(t)S.wish.push({id:uid(),t,ok:false})},
+ pos(){S.pos.push({id:uid(),n:'Pos baru',p:0})},
+ tx(){const a=+$('ta').value,k=$('tk').value;
+  const bad=!(a>0)?'Isi jumlah lebih dari 0.':k=='in'&&S.pos.reduce((s,p)=>s+p.p,0)!=100?'Total persen harus 100% dulu.':k=='out'&&!$('tp').value?'Buat pos dana dulu.':'';
+  if(bad){$('err').textContent=bad;return false}
+  const t={id:uid(),k,a,n:$('tn').value.trim(),d:$('td').value||today()};
+  if(k=='in')t.split=Object.fromEntries(S.pos.map(p=>[p.id,p.p]));else t.pos=$('tp').value;S.tx.push(t)},
+ exp(){$('bk').value=JSON.stringify(S);$('bk').select();return false},
+ imp(){try{const d=JSON.parse($('bk').value);if(!Array.isArray(d.tx)||!Array.isArray(d.pos))throw 0;S=Object.assign({todos:[],wish:[],rem:[],layout:defLayout()},d);fixLayout()}catch(e){$('bk').value='';$('bk').placeholder='Cadangan tidak valid.';return false}}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go){$('s-'+d.go).scrollIntoView();return}
+ if(d.custom){custom=!custom}else if(d.day)sel=d.day;
+ else if(d.up){const i=+d.up;[S.layout[i-1],S.layout[i]]=[S.layout[i],S.layout[i-1]];save()}
+ else if(d.only){S.layout.forEach(l=>l.on=l.k==d.only);save()}
+ else if(d.all){S.layout=defLayout();save()}
+ 
+ else if(d.mon){const x=new Date(month+'-01');x.setUTCMonth(x.getUTCMonth()+ +d.mon);month=x.toISOString().slice(0,7)}
+ else if(d.del){if(!d.sure){d.sure=1;b.textContent='Hapus?';return}const [k,id]=d.del.split(':');S[k]=S[k].filter(x=>x.id!=id);save()}
+ else if(d.act){if(acts[d.act]()===false)return;save()}
+ render()});
+document.addEventListener('change',e=>{const d=e.target.dataset,v=e.target.value,f=id=>S.pos.find(p=>p.id==id);
+ if(d.show)S.layout.find(l=>l.k==d.show).on=e.target.checked;else if(d.tick){const t=S.todos.find(t=>t.id==d.tick);t.done=e.target.checked?period(t.f||'d'):''}else if(d.wish)S.wish.find(w=>w.id==d.wish).ok=e.target.checked;else if(d.goal)S.goals.find(g=>g.id==d.goal).v=+v;else if(d.pn)f(d.pn).n=v;else if(d.pp)f(d.pp).p=Math.max(0,Math.min(100,+v||0));else return;
+ save();render()});
+setInterval(()=>{if(today()!=seen){seen=sel=today();month=seen.slice(0,7);render()}},30000);
+render();
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body></html>
